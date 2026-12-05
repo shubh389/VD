@@ -1220,11 +1220,14 @@ body::before {
 }
 
 .apology-btn {
+    display: inline-block;
     border: 0;
     border-radius: 999px;
     padding: 14px 23px;
+    font-family: inherit;
     font-weight: 800;
     font-size: .98rem;
+    text-decoration: none;
     cursor: pointer;
     transition: transform .2s, box-shadow .2s;
 }
