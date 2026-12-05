@@ -20,196 +20,80 @@
     🔊
   </button>
 
-  <!-- Page 1: Secret Note with Envelope -->
+  <!-- Page 1: Valentine Question -->
   <div class="page active" id="page1">
-    <h1 class="main-title">A Secret Note For You ❤️</h1>
-    <p class="subtitle">Click the envelope to open it...</p>
-    <div class="envelope" id="envelope">
-      <!-- Floating dots around envelope -->
-      <div class="floating-dots"></div>
-
-      <!-- Top flap -->
-      <div class="envelope-flap-top"></div>
-
-      <!-- Main envelope body with polka dots -->
-      <div class="envelope-body">
-        <div class="envelope-creases"></div>
-        <div class="polka-dots"></div>
-        <div class="envelope-seal">
-          <svg width="0" height="50" viewBox="0 0 80 80">
-            <defs>
-              <linearGradient id="heartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#cf0433;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#f14973;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M40,70 C40,70 10,50 10,30 C10,15 20,10 27.5,10 C32.5,10 37,12.5 40,17.5 C43,12.5 47.5,10 52.5,10 C60,10 70,15 70,30 C70,50 40,70 40,70 Z"
-              fill="url(#heartGradient)" opacity="0.7" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Letter inside -->
-      <div class="letter" id="letter">
-        <div class="letter-content">
-          <p>Click to find out more... 💕</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Page 2: Valentine Question -->
-  <div class="page" id="page2">
-    <h1 class="question-title">Will you be my<br>Valentine? 💕</h1>
-    <p class="invite-text">Official invite from your boyfriend 💌</p>
+    <h1 class="question-title">Pleazzz....<br>foregive me ? 💕</h1>
+    <h1 class="invite-text">My cutie Patotii 🌻💌</h1>
     <div class="buttons-container">
       <button class="yes-btn" id="yesBtn">YES! 💕</button>
       <button class="no-btn" id="noBtn">No 😢</button>
     </div>
   </div>
 
-  <!-- Page 3: Good Choice -->
-  <div class="page" id="page3">
-    <h1 class="good-choice-title">Good choice 😌</h1>
-    <p class="unlock-text">You just unlocked unlimited hugs, kisses, and cuddles<br>(redeemable very soon I promise)</p>
+  <!-- Page 2: A Little Apology -->
+  <div class="page" id="page2">
+    <div class="apology-glow"></div>
+    <div class="apology-floaters" id="apologyFloaters" aria-hidden="true"></div>
+    <main class="apology-main">
+      <header class="apology-top">
+        <div class="apology-eyebrow">A little note from my heart</div>
+        <h1 class="apology-title">I'm sorry,<br>my love <span aria-hidden="true">♡</span></h1>
+        <p class="apology-subtitle">For the call I missed, and for the moment I made you feel like you had to wait for
+          me. You deserve more care than that.</p>
+      </header>
 
-    <div class="cats-container">
-      <div class="cat-img">🐱💕</div>
-      <div class="cat-img">🐱🐱</div>
-    </div>
+      <section class="apology-hero-card" aria-labelledby="apologyLetterTitle">
+        <div class="apology-seal" aria-hidden="true">💗</div>
+        <h2 id="apologyLetterTitle">Please read this, sweetheart</h2>
+        <p class="apology-message">I'm truly sorry I couldn't pick up your call. I understand that it may have made you
+          feel ignored or unimportant, and I'm sorry for making you feel that way. That was never what I
+          wanted.<br><br>You matter to me—not just when it's convenient, but in the little everyday moments too. I
+          should have let you know that I couldn't answer, instead of leaving you wondering. I can't change that missed
+          call, but I can do better next time.<br><br>I don't expect one message to make your feelings disappear. I just
+          want you to know that I'm listening, I care about how you feel, and whenever you're ready, I'd love to hear
+          your voice. ❤️</p>
+        <div class="apology-signature">With all my love ♡</div>
+        <div class="apology-actions">
+          <button class="apology-btn apology-primary" id="forgiveBtn">A little hug? 🥺</button>
+          <button class="apology-btn apology-secondary" id="callBtn">Let's talk 💌</button>
+        </div>
+        <p class="apology-tiny">No pressure to reply right away. Take the time you need.</p>
+      </section>
 
-    <h2 class="forever-text">Now you're stuck with me forever ∞</h2>
+      <section class="apology-section">
+        <h2>What I want you to know</h2>
+        <p>I'm not asking you to stop being upset. Your feelings are important, and I want to understand them instead of
+          arguing with them.</p>
+        <div class="apology-promise-grid">
+          <div class="apology-promise"><span>📱</span>
+            <div><strong>I'll communicate</strong><small>If I can't answer, I'll let you know when I can.</small></div>
+          </div>
+          <div class="apology-promise"><span>👂</span>
+            <div><strong>I'll listen</strong><small>I'll hear you out without turning it into a fight.</small></div>
+          </div>
+          <div class="apology-promise"><span>🤍</span>
+            <div><strong>I'll show you</strong><small>I'll try to make my care clear through my actions.</small></div>
+          </div>
+        </div>
+      </section>
 
-    <p class="wait-text">Wait... do you want to change your mind? 🤔</p>
+      <section class="apology-section apology-question">
+        <h2>Can we have a fresh start?</h2>
+        <p>Whenever you're ready, I'd love to make things better—one honest conversation at a time.</p>
+        <button class="apology-btn apology-primary" id="apologyYesBtn">Okay, let's talk ❤️</button>
+        <div class="apology-answer" id="apologyAnswer" aria-live="polite"></div>
+      </section>
 
-    <div class="too-late-box">
-      <h2 class="too-late-title">TOO LATE! 😬</h2>
-      <p class="terms-intro">You already said YES, which means:</p>
-      <ul class="terms-list">
-        <li>❌ No take-backs allowed</li>
-        <li>❌ You're legally mine now (I checked)</li>
-        <!-- <li>❌ Every 'no' from now on = 10 extra kisses when we meet</li> -->
-        <li>✅ You're stuck with your boyfriend FOREVER 😈</li>
-      </ul>
-    </div>
-
-    <button class="continue-btn" id="continueBtn">Continue to Date Ideas →</button>
+      <footer class="apology-footer">Made with love, a little regret, and a lot of care. ♡</footer>
+    </main>
   </div>
 
-  <!-- Page 4: Virtual Date Ideas -->
-  <div class="page" id="page4">
-    <h1 class="date-ideas-title">Our Virtual Date Ideas 📱</h1>
-
-    <div class="ideas-container">
-      <div class="idea-card">
-        <span class="icon">📺</span>
-        <p>Netflix party + video call </p>
-      </div>
-
-      <div class="idea-card">
-        <span class="icon">🍕</span>
-        <p>Order the same food together & judge each other's eating habits</p>
-      </div>
-
-      <div class="idea-card">
-        <span class="icon">💤</span>
-        <p>Late night talks that somehow turn into sleeping thing</p>
-      </div>
-
-      <div class="idea-card">
-        <span class="icon">🎵</span>
-        <p>Playlist exchange & argue about music taste (you're wrong btw)</p>
-      </div>
-
-      <div class="idea-card">
-        <span class="icon">📸</span>
-        <p>Send me your selfies so I can simp shamelessly 😍</p>
-      </div>
-
-      <div class="idea-card">
-        <span class="icon">🎮</span>
-        <p>Play games together & watch you absolutely destroy me</p>
-      </div>
-
-      <div class="idea-card">
-        <span class="icon">☕</span>
-        <p>Virtual coffee dates where we pretend we're fancy</p>
-      </div>
-    </div>
-
-    <button class="continue-btn" id="memoriesBtn">See Our Favorite Memories →</button>
-  </div>
-
-  <!-- Page 5: Favorite Memories -->
-  <div class="page" id="page5">
-    <h1 class="memories-title">Our Favorite Memories 📸</h1>
-    <p class="subtitle">Click to reveal each memory 💕</p>
-
-    <div class="memories-grid">
-      <div class="memory-card" data-memory="1">
-        <div class="memory-front">
-          <img src="1.jpg" alt="First video call memory" class="memory-image">
-        </div>
-        <div class="memory-back">
-          <p>Our first call where we talked for hours ⏰💕</p>
-        </div>
-      </div>
-
-      <div class="memory-card" data-memory="2">
-        <div class="memory-front">📷</div>
-        <div class="memory-front">
-          <img src="21.png" alt="First video call memory" class="memory-image">
-        </div>
-        <div class="memory-back">
-          <p>That time you made me laugh so hard I couldn't breathe 😂❤️</p>
-        </div>
-      </div>
-
-      <div class="memory-card" data-memory="3">
-        <div class="memory-front">📷</div>
-        <div class="memory-front">
-          <img src="31.jpg" alt="First video call memory" class="memory-image">
-        </div>
-        <div class="memory-back">
-          <p>Every good morning text that makes my day ☀️💕</p>
-        </div>
-      </div>
-
-      <div class="memory-card" data-memory="4">
-        <div class="memory-front">📷</div>
-        <div class="memory-front">
-          <img src="41.jpg" alt="First video call memory" class="memory-image">
-        </div>
-        <div class="memory-back">
-          <p>Late night conversations under the stars 🌙✨</p>
-        </div>
-      </div>
-
-      <div class="memory-card" data-memory="5">
-        <div class="memory-front">📷</div>
-        <div class="memory-front">
-          <img src="51.jpg" alt="First video call memory" class="memory-image">
-        </div>
-        <div class="memory-back">
-          <p>Planning our future together 🏡💑</p>
-        </div>
-      </div>
-
-      <div class="memory-card" data-memory="6">
-        <div class="memory-front">📷</div>
-        <div class="memory-front">
-          <img src="61.jpg" alt="First video call memory" class="memory-image">
-        </div>
-        <div class="memory-back">
-          <p>Every single moment with you 💖∞</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="final-message">
-      <h2>Happy Valentine's Day, my love! 💕</h2>
-      <p>Distance means so little when someone means so much.<br>Can't wait to be with you soon! ❤️</p>
+  <div class="apology-modal" id="apologyModal" role="dialog" aria-modal="true" aria-labelledby="apologyModalTitle">
+    <div class="apology-modal-box">
+      <div class="apology-modal-big">🫂💗</div>
+      <h2 id="apologyModalTitle">A warm hug, just for you</h2>
+      <p class="apology-message">I wish I could give you this hug in person. I'm here when you're ready.</p>
+      <button class="apology-btn apology-primary" id="closeApologyModal">Close with love</button>
     </div>
   </div>
 

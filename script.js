@@ -1,25 +1,13 @@
 // Page navigation
 let currentPage = 1;
 
-// Envelope click handler
-const envelope = document.getElementById('envelope');
-const letter = document.getElementById('letter');
-
-envelope.addEventListener('click', () => {
-    envelope.classList.add('open');
-    
-    setTimeout(() => {
-        goToPage(2);
-    }, 1500);
-});
-
 // Yes button handler
 const yesBtn = document.getElementById('yesBtn');
 yesBtn.addEventListener('click', () => {
     // Add a little heart animation
     createHearts();
     setTimeout(() => {
-        goToPage(3);
+        goToPage(2);
     }, 1000);
 });
 
@@ -108,25 +96,72 @@ noBtn.addEventListener('click', (e) => {
     moveNoButton();
 });
 
-// Continue button to date ideas
-const continueBtn = document.getElementById('continueBtn');
-continueBtn.addEventListener('click', () => {
-    goToPage(4);
-});
+// Apology page interactions
+const apologyFloaters = document.getElementById('apologyFloaters');
+if (apologyFloaters) {
+    for (let i = 0; i < 18; i++) {
+        const h = document.createElement('span');
+        h.className = 'apology-heart';
+        h.textContent = i % 3 === 0 ? '♡' : '♥';
+        h.style.left = Math.random() * 100 + '%';
+        h.style.fontSize = (12 + Math.random() * 22) + 'px';
+        h.style.animationDuration = (12 + Math.random() * 15) + 's';
+        h.style.animationDelay = (-Math.random() * 22) + 's';
+        apologyFloaters.appendChild(h);
+    }
+}
 
-// Continue button to memories
-const memoriesBtn = document.getElementById('memoriesBtn');
-memoriesBtn.addEventListener('click', () => {
-    goToPage(5);
-});
+const apologyModal = document.getElementById('apologyModal');
+const forgiveBtn = document.getElementById('forgiveBtn');
+const closeApologyModal = document.getElementById('closeApologyModal');
+const callBtn = document.getElementById('callBtn');
+const apologyYesBtn = document.getElementById('apologyYesBtn');
+const apologyAnswer = document.getElementById('apologyAnswer');
 
-// Memory cards flip
-const memoryCards = document.querySelectorAll('.memory-card');
-memoryCards.forEach(card => {
-    card.addEventListener('click', () => {
-        card.classList.toggle('flipped');
+if (forgiveBtn && apologyModal) {
+    forgiveBtn.addEventListener('click', () => apologyModal.classList.add('show'));
+}
+if (closeApologyModal && apologyModal) {
+    closeApologyModal.addEventListener('click', () => apologyModal.classList.remove('show'));
+}
+if (apologyModal) {
+    apologyModal.addEventListener('click', (e) => {
+        if (e.target === apologyModal) {
+            apologyModal.classList.remove('show');
+        }
     });
-});
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            apologyModal.classList.remove('show');
+        }
+    });
+}
+if (callBtn && apologyAnswer) {
+    callBtn.addEventListener('click', () => {
+        apologyAnswer.textContent = "Whenever you're ready, I'd really love to talk. 💗";
+        apologyAnswer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+}
+if (apologyYesBtn && apologyAnswer) {
+    apologyYesBtn.addEventListener('click', () => {
+        apologyAnswer.textContent = "Thank you for hearing me out. I'll do my best to make it right. ❤️";
+        apologyBurst();
+    });
+}
+
+function apologyBurst() {
+    for (let i = 0; i < 22; i++) {
+        const h = document.createElement('span');
+        h.textContent = '♥';
+        h.style.cssText = `position:fixed;left:${45 + Math.random() * 10}%;top:75%;z-index:1200;color:#df5b88;font-size:${14 + Math.random() * 22}px;pointer-events:none;transition:transform 1.2s ease-out,opacity 1.2s ease-out`;
+        document.body.appendChild(h);
+        requestAnimationFrame(() => {
+            h.style.transform = `translate(${(Math.random() - 0.5) * 360}px,${-120 - Math.random() * 300}px) rotate(${Math.random() * 90}deg)`;
+            h.style.opacity = '0';
+        });
+        setTimeout(() => h.remove(), 1300);
+    }
+}
 
 // Function to navigate between pages
 function goToPage(pageNumber) {
@@ -183,17 +218,6 @@ style.innerHTML = `
     }
 `;
 document.head.appendChild(style);
-
-// Add idea cards hover effect with sound (optional)
-const ideaCards = document.querySelectorAll('.idea-card');
-ideaCards.forEach(card => {
-    card.addEventListener('click', () => {
-        card.style.background = 'linear-gradient(135deg, #ffe0f0, #ffeef8)';
-        setTimeout(() => {
-            card.style.background = 'white';
-        }, 300);
-    });
-});
 
 // Add some sparkle effect on page load
 window.addEventListener('load', () => {
